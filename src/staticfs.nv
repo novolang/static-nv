@@ -294,7 +294,7 @@ fn walk(r: StaticRoot, relative: Str, var out: [Str]) [fs]
             continue
         let kind = kind_of(r, child)
         if kind == staticpath.kind_directory()
-            walk(r, child, out)
+            walk(r, child, var out)
         else if kind == staticpath.kind_file()
             list.push(out, child)
 
@@ -327,7 +327,7 @@ fn build(r: StaticRoot, at: ?civil.CivilDateTime) -> Result<StaticIndex, statice
     if not root_is_there(r)
         return Err(staticerr.StaticRootUnreadable(r.path, "not a directory"))
     var paths: [Str] = []
-    walk(r, "", paths)
+    walk(r, "", var paths)
     paths = list.sort(paths)
     let entries = entries_for(r, paths)!
     let encodings = encodings_for(r, paths)
